@@ -122,6 +122,7 @@ target_end()
 -- One-shot NVLink P2P AllReduce for two local NVIDIA ranks. The runtime
 -- loader in communication_group.cpp dlopens this library, so its absence only
 -- disables the fast path. Built only where a CUDA toolchain is present.
+if os.isdir(CUDA_ROOT .. "/include") then
 target("infinilm_p2p_ar")
     set_default(false)
     set_kind("shared")
@@ -143,6 +144,7 @@ target("infinilm_p2p_ar")
         os.cp(target:targetfile(), target:installdir())
     end)
 target_end()
+end
 
 target("_infinilm")
     if PYBIND11_INCLUDE then
